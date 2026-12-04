@@ -1,0 +1,478 @@
+
+/* ============================================================
+   TIME FORMAT RECOGNIZER
+   Controls the application's appearance and responsive layout.
+============================================================ */
+
+
+/* 1. GLOBAL COLORS AND FONTS */
+
+:root {
+    --ink: #172b38;
+    --muted: #526774;
+    --accent: #075e59;
+    --line: #dce5e8;
+    --bg: #f3f7f8;
+    --mono: Consolas, 'Courier New', monospace;
+}
+
+
+/* 2. GLOBAL BOX MODEL */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* 3. MAIN PAGE */
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 system-ui, sans-serif;
+
+    /* Keeps the footer at the bottom */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 4. HEADER */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    padding: 18px max(24px, calc((100vw - 1180px) / 2));
+}
+
+
+/* 5. APPLICATION BRANDING */
+
+.brand {
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+
+/* 6. NAVIGATION AND ACTION GROUPS */
+
+nav,
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* 7. BUTTONS AND DROPDOWNS */
+
+button,
+select {
+    font: inherit;
+    background: white;
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    padding: 10px 15px;
+    cursor: pointer;
+
+    transition: background .15s, transform .15s;
+}
+
+button:hover {
+    background: #e6f2ef;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+
+/* Primary buttons and active navigation */
+
+.primary,
+button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.primary:hover,
+button.active:hover {
+    background: #064743;
+}
+
+
+/* 8. MAIN CONTENT */
+
+main {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+    flex: 1;
+}
+
+
+/* 9. CONTENT CARDS */
+
+article {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    padding: 24px;
+    margin-bottom: 18px;
+
+    box-shadow: 0 4px 16px #173b4010;
+}
+
+
+/* 10. ANALYZER PANEL */
+
+.panel {
+    max-width: 680px;
+    margin: 48px auto 24px;
+    padding: 32px;
+}
+
+
+/* 11. DETAILED EXPLANATION PANEL */
+
+.detail-panel {
+    max-width: 950px;
+    margin: 24px auto;
+    padding: 32px;
+}
+
+.detail-panel h2 {
+    margin-top: 24px;
+}
+
+
+/* 12. HEADINGS */
+
+h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.25;
+    margin: 0 0 28px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 28px 0 12px;
+}
+
+
+/* 13. TEXT AND LABELS */
+
+p,
+.muted {
+    color: var(--muted);
+}
+
+label {
+    font-weight: 600;
+}
+
+
+/* 14. MAIN TIME INPUT */
+
+#time {
+    display: block;
+    width: 100%;
+
+    font: 26px var(--mono);
+
+    padding: 16px;
+    margin: 8px 0 18px;
+
+    border: 1px solid #a5b8bf;
+    border-radius: 9px;
+
+    color: var(--ink);
+}
+
+
+/* Keyboard accessibility */
+
+:focus-visible {
+    outline: 3px solid #db9c25;
+    outline-offset: 3px;
+}
+
+
+/* 15. QUICK VALIDATION RESULT
+
+   Displays only the validation status below the input.
+*/
+
+#quickResult {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+#quickVerdict {
+    display: block;
+    padding: 16px;
+    font-size: 20px;
+}
+
+
+/* 16. STATUS BADGES */
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* Green for accepted input */
+
+.accepted {
+    background: #d7f5e4;
+    color: #07552e;
+}
+
+
+/* Red for rejected input */
+
+.rejected {
+    background: #ffe1e1;
+    color: #971c24;
+}
+
+
+/* Neutral status for non-applicable components */
+
+.neutral {
+    background: #eef2f4;
+    color: var(--muted);
+}
+
+
+/* 17. SELECTED INPUT DISPLAY */
+
+.result-input {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+
+    margin: 8px 0 16px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 18. DETAILED EXPLANATION BOXES
+
+   These appear only inside the history details screen.
+*/
+
+.explanation {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    line-height: 1.9;
+    font-size: 14px;
+
+    background: #f3f7f8;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+
+/* 19. HISTORY STORAGE CHECKBOX */
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+
+/* 20. SCROLLABLE TABLES */
+
+.scroll {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+
+/* 21. TABLE HEADINGS AND CELLS */
+
+th,
+td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #eef4f5;
+    color: #425963;
+}
+
+
+/* 22. HISTORY RECORDS */
+
+.history-row:hover {
+    background: #f5faf9;
+}
+
+.history-input {
+    font-family: var(--mono);
+    font-weight: 600;
+}
+
+
+/* View Explanation button */
+
+td button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+
+/* Empty history message */
+
+.empty-history {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px;
+}
+
+
+/* 23. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 24. HIDDEN SCREENS */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 25. SCREEN TRANSITION */
+
+.view:not([hidden]) {
+    animation: appear .2s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: .5;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* 26. MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 720px) {
+
+    main {
+        padding: 12px;
+    }
+
+    header {
+        padding: 14px;
+    }
+
+    article {
+        padding: 18px;
+    }
+
+    .panel,
+    .detail-panel {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    #time {
+        font-size: 22px;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    .result-input {
+        font-size: 23px;
+    }
+
+}
+
+
+/* 27. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* END OF STYLE.CSS */
