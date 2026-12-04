@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding and responsive settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Format Recognizer</title>
+
+    <!-- Connect CSS and JavaScript -->
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <div class="brand">
+            ◷ TIME / LAB
+            <small>CS302 · AUTOMATA THEORY</small>
+        </div>
+
+        <nav>
+            <button data-tab="analyzer" class="active">
+                Analyzer
+            </button>
+
+            <button data-tab="history">
+                Validation History
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SCREEN 1: ANALYZER -->
+        <section id="analyzer" class="view">
+
+            <article class="panel">
+
+                <h1>
+                    12-Hour and 24-Hour Time Format Recognizer
+                </h1>
+
+                <!-- Time input form -->
+                <form id="form">
+
+                    <label for="time">Input string</label>
+
+                    <input
+                        id="time"
+                        type="text"
+                        placeholder="Enter time"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+
+                    <div class="actions">
+
+                        <!-- Validates the entered time -->
+                        <button type="submit" class="primary">
+                            Validate
+                        </button>
+
+                        <!-- Clears input and validation status -->
+                        <button type="button" id="clear">
+                            Clear
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!--
+                    VALIDATION STATUS
+
+                    Initially hidden.
+                    Displays only Accepted or Rejected.
+                    Does not display any explanation.
+                    Does not navigate to another screen.
+                -->
+                <div id="quickResult" hidden aria-live="polite">
+
+                    <span id="quickVerdict" class="badge"></span>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SCREEN 2: VALIDATION HISTORY -->
+        <section id="history" class="view" hidden>
+
+            <article>
+
+                <h2>Validation History</h2>
+
+                <p>
+                    View previous validations and their detailed explanations.
+                </p>
+
+                <!-- History management controls -->
+                <div class="actions">
+
+                    <label for="filter">Filter</label>
+
+                    <select id="filter">
+
+                        <option value="all">All records</option>
+
+                        <option value="accepted">
+                            Accepted only
+                        </option>
+
+                        <option value="rejected">
+                            Rejected only
+                        </option>
+
+                    </select>
+
+                    <button id="clearHistory">
+                        Clear History
+                    </button>
+
+                    <!-- Optional persistent browser storage -->
+                    <label class="remember">
+
+                        <input type="checkbox" id="persist">
+
+                        Remember on this browser
+
+                    </label>
+
+                </div>
+
+                <!-- Storage error message -->
+                <p id="storageNote"></p>
+
+                <!-- Number of validation records -->
+                <p id="count"></p>
+
+                <!-- History table -->
+                <div class="scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Input</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <!-- Generated dynamically by JavaScript -->
+                        <tbody id="historyRows"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!--
+            SCREEN 3: DETAILED EXPLANATION
+
+            This screen opens ONLY when the user clicks
+            View Explanation in Validation History.
+
+            It does not open after normal validation.
+        -->
+        <section id="details" class="view" hidden>
+
+            <article class="detail-panel">
+
+                <!-- Returns to the history screen -->
+                <button data-tab="history">
+                    ← Back to History
+                </button>
+
+                <h2>Detailed Validation Explanation</h2>
+
+                <!-- Displays the selected input -->
+                <small class="muted">Input string</small>
+
+                <div id="detailInput" class="result-input"></div>
+
+                <!-- Displays the original validation timestamp -->
+                <p id="detailTime"></p>
+
+                <!-- Displays the classification -->
+                <span id="detailVerdict" class="badge"></span>
+
+
+                <!-- SECTION 1: OVERALL EXPLANATION -->
+                <h3>1. Validation Explanation</h3>
+
+                <div id="detailReason" class="explanation"></div>
+
+
+                <!-- SECTION 2: COMPONENT ANALYSIS -->
+                <h3>2. Component Analysis</h3>
+
+                <div class="scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Component</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Explanation</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="componentRows"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- SECTION 3: REGULAR EXPRESSION ANALYSIS -->
+                <h3>3. Regular Expression Analysis</h3>
+
+                <div id="regexDetails" class="explanation"></div>
+
+
+                <!-- SECTION 4: INTERNAL DFA ANALYSIS -->
+                <h3>4. Lexical Analysis</h3>
+
+                <div id="dfaDetails" class="explanation"></div>
+
+
+                <!-- SECTION 5: FINAL CONCLUSION -->
+                <h3>5. Conclusion</h3>
+
+                <div id="conclusion" class="explanation"></div>
+
+                <div class="actions">
+
+                    <button data-tab="history" class="primary">
+                        Back to Validation History
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- PROJECT INFORMATION -->
+    <footer>
+
+        Northwest Samar State University · CS302
+
+        <br>
+
+        Design and Implementation of a Lexical Analyzer
+
+        <br>
+
+        Joycel D. Basita &amp; Odeza Len A. Verzosa · BSCS-3C
+
+        <br>
+
+        Instructor: Mr. Riz Rupert Ortiz
+
+    </footer>
+
+</body>
+</html>
